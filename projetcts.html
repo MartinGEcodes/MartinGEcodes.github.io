@@ -175,6 +175,7 @@
 }
 
 .project-card{
+  position: relative;
   background: #fff;
   border-radius: 10px;
   padding: 16px;
@@ -182,7 +183,7 @@
   transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.project-card:hover{
+.project-card:has(a):is(:hover, :focus-within){
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(0,0,0,0.12);
 }
@@ -245,9 +246,46 @@
   .featured-photo { aspect-ratio: 2.5; }
 }
 
+/* Project photographs and the density-of-states figure. */
+.card-media {
+  display: flex;
+  aspect-ratio: 2 / 1;
+  margin: -16px -16px 16px;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-media-hand { gap: 2px; }
+.card-media-hand img { width: calc(50% - 1px); object-position: center 36%; }
+.card-media-hand img + img { object-position: center 48%; }
+.card-media-plot img { object-fit: contain; }
+.card-media-award img { object-position: center 54%; }
+
+.project-title-link { color: inherit; }
+.project-title-link::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.project-title-link:focus-visible { outline: none; }
+.project-title-link:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
+.project-card:hover .project-title-link, .project-title-link:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card:has(a):is(:hover, :focus-within) { transform: none; transition: none; }
+}
+
 .card-top{
   display:flex;
-  align-items:flex-start;
+  align-items:center;
+  margin-bottom: 12px;
   justify-content: space-between;
   gap: 10px;
 }
@@ -381,8 +419,11 @@
     </article>
 
     <article class="project-card" data-category="Engineering Physics">
+      <div class="card-media card-media-award">
+        <img src="images/krillion-award.webp" alt="Team Krillion on stage beneath the Faster Physics third-place announcement." loading="lazy">
+      </div>
       <div class="card-top">
-        <a href="faster-physics.html"><h3>Faster Physics with Feyer.ai</h3></a>
+        <h3><a class="project-title-link" href="faster-physics.html">Faster Physics with Feyer.ai</a></h3>
         <span class="badge badge-quant">Engineering Physics</span>
       </div>
       <p class="card-desc">At START Hack Munich, my team cut a gravitational-wave detector simulation down to half a second by reusing the same matrix factors across calculations.</p>
@@ -392,8 +433,12 @@
     </article>
 
     <article class="project-card" data-category="Engineering Physics">
+      <div class="card-media card-media-hand">
+        <img src="images/cybanorth-hand.webp" alt="CybaNorth’s prosthetic hand prototype with its orange palm and exposed fingers." loading="lazy">
+        <img src="images/cybanorth-joint.webp" alt="A close-up of the prototype’s articulated linkage on the workbench." loading="lazy">
+      </div>
       <div class="card-top">
-        <a href="cybanorth.html"><h3>CybaNorth’s robotic prosthetic hand</h3></a>
+        <h3><a class="project-title-link" href="cybanorth.html">CybaNorth’s robotic prosthetic hand</a></h3>
         <span class="badge badge-quant">Engineering Physics</span>
       </div>
       <p class="card-desc">I led thumb actuation for the Groningen team’s CYBATHLON hand, selecting the motor and designing the mechanism that positioned the thumb for a grip.</p>
@@ -403,8 +448,11 @@
     </article>
 
     <article class="project-card" data-category="Engineering Physics">
+      <div class="card-media card-media-plot">
+        <img src="images/dos-preview.webp" alt="Density of states diagrams for bulk material, a quantum well, a wire and a dot." loading="lazy">
+      </div>
       <div class="card-top">
-        <a href="dos.html"><h3>Density of States (DOS) visualisation</h3></a>
+        <h3><a class="project-title-link" href="dos.html">Density of States (DOS) visualisation</a></h3>
         <span class="badge badge-quant">Engineering Physics</span>
       </div>
       <p class="card-desc">An intuitive and interactive exploration of how dimensionality affects
@@ -416,8 +464,11 @@
     </article>
 
     <article class="project-card" data-category="Engineering Physics">
+      <div class="card-media">
+        <img src="images/rover-preview.webp" alt="The assembled line-following rover on its black tape course." loading="lazy">
+      </div>
       <div class="card-top">
-        <a href="linefollower.html"><h3>Line following rover</h3></a>
+        <h3><a class="project-title-link" href="linefollower.html">Line following rover</a></h3>
         <span class="badge badge-quant">Engineering Physics</span>
       </div>
       <p class="card-desc">PID algorithm and it's implementation in a line following rover.
